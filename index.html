@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#0b1a33" />
+<title>محلّل المنتج — أفضل منصة إعلان والمنافسين</title>
+<style>
+  :root{
+    --navy:#0b1a33; --navy2:#122444; --card:#101f3a; --card2:#0d1a31;
+    --gold:#c9a227; --gold2:#e8cd72; --ink:#eaf0fa; --muted:#9fb0cc;
+    --line:#24395e; --ok:#33c37d; --err:#ff7b7b; --warn:#ffc861;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    background:radial-gradient(1100px 560px at 100% -12%, #1a3766 0%, #0b1a33 46%, #071022 100%);
+    background-attachment:fixed;
+    color:var(--ink);
+    font-family:"Segoe UI","Noto Kufi Arabic","Cairo",Tahoma,system-ui,-apple-system,sans-serif;
+    line-height:1.75; min-height:100vh;
+    font-size:16px;
+  }
+  .wrap{max-width:760px;margin:0 auto;padding:18px 16px 60px}
+  header.top{display:flex;align-items:flex-start;gap:12px;justify-content:space-between;margin:6px 0 22px}
+  .brand{display:flex;gap:12px;align-items:center}
+  .logo{
+    width:44px;height:44px;flex:0 0 44px;border-radius:12px;
+    background:linear-gradient(145deg,var(--gold2),var(--gold));
+    color:#0b1a33;font-weight:800;font-size:22px;display:grid;place-items:center;
+    box-shadow:0 6px 18px rgba(201,162,39,.28)
+  }
+  h1{font-size:19px;margin:0;letter-spacing:.2px}
+  .sub{margin:2px 0 0;color:var(--muted);font-size:12.5px;line-height:1.6}
+  .ghost{
+    background:transparent;border:1px solid var(--line);color:var(--muted);
+    border-radius:10px;padding:7px 12px;font-size:12.5px;cursor:pointer;font-family:inherit
+  }
+  .ghost:hover{border-color:var(--gold);color:var(--gold2)}
+  .card{
+    background:linear-gradient(180deg,var(--card),var(--card2));
+    border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:16px;
+    box-shadow:0 10px 30px rgba(3,10,24,.35)
+  }
+  .card h2{font-size:15.5px;margin:0 0 4px}
+  .card p.hint{color:var(--muted);font-size:13px;margin:0 0 14px}
+  label{display:block;font-size:13px;margin:12px 0 6px;color:#cdd9ee}
+  label .opt{color:var(--muted);font-size:11.5px}
+  input[type=text],input[type=password],textarea,select{
+    width:100%;background:#0a1730;border:1px solid var(--line);color:var(--ink);
+    border-radius:11px;padding:11px 12px;font-family:inherit;font-size:14.5px;
+    outline:none;transition:border-color .15s
+  }
+  input:focus,textarea:focus,select:focus{border-color:var(--gold)}
+  textarea{min-height:88px;resize:vertical}
+  .q{margin-top:16px}
+  .qlabel{font-size:13px;color:#cdd9ee;margin-bottom:7px}
+  .chips{display:flex;flex-wrap:wrap;gap:7px}
+  .chip{
+    background:#0a1730;border:1px solid var(--line);color:#c3d1e8;border-radius:999px;
+    padding:9px 14px;font-size:13px;cursor:pointer;font-family:inherit;line-height:1.2
+  }
+  .chip:hover{border-color:#3b5580}
+  .chip.on{background:rgba(201,162,39,.16);border-color:var(--gold);color:var(--gold2);font-weight:700}
+  .row{display:flex;gap:10px;flex-wrap:wrap}
+  .row>div{flex:1 1 160px}
+  button.primary{
+    width:100%;margin-top:18px;padding:14px;border:0;border-radius:12px;cursor:pointer;
+    background:linear-gradient(145deg,var(--gold2),var(--gold));color:#0b1a33;
+    font-weight:800;font-size:15.5px;font-family:inherit;
+    box-shadow:0 8px 22px rgba(201,162,39,.25)
+  }
+  button.primary:disabled{opacity:.55;cursor:progress;box-shadow:none}
+  button.sec{
+    background:#0a1730;border:1px solid var(--line);color:var(--ink);border-radius:11px;
+    padding:10px 14px;font-size:13.5px;cursor:pointer;font-family:inherit
+  }
+  button.sec:hover{border-color:var(--gold);color:var(--gold2)}
+  .msg{border-radius:11px;padding:11px 13px;font-size:13.5px;margin-top:12px;display:none}
+  .msg.err{display:block;background:rgba(255,107,107,.1);border:1px solid rgba(255,107,107,.45);color:#ffd2d2}
+  .msg.ok{display:block;background:rgba(51,195,125,.1);border:1px solid rgba(51,195,125,.4);color:#c8f3dd}
+  .msg.warn{display:block;background:rgba(255,200,97,.1);border:1px solid rgba(255,200,97,.4);color:#ffe6b8}
+  .msg a{color:inherit}
+  a{color:var(--gold2)}
+  .tiny{font-size:12px;color:var(--muted)}
+  .badge{
+    display:inline-block;font-size:11px;padding:3px 9px;border-radius:999px;
+    border:1px solid var(--line);color:var(--muted);vertical-align:middle
+  }
+  .badge.live{border-color:rgba(51,195,125,.5);color:#8ee8b7}
+  .badge.model{border-color:rgba(201,162,39,.55);color:var(--gold2)}
+  .sec-block{border-top:1px solid var(--line);padding-top:14px;margin-top:14px}
+  .sec-block:first-child{border-top:0;padding-top:0;margin-top:0}
+  .sec-block h3{font-size:14px;margin:0 0 8px;color:var(--gold2);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .sec-block .body{font-size:14px;color:#dbe6f6;white-space:pre-wrap;word-wrap:break-word}
+  ul.clean{margin:6px 0 0;padding-inline-start:20px}
+  ul.clean li{margin:5px 0;font-size:14px;color:#dbe6f6}
+  .kv{margin:6px 0}
+  .kv b{color:#fff;font-weight:700}
+  .links{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px}
+  .links a{
+    display:block;text-align:center;padding:11px 8px;border-radius:11px;text-decoration:none;
+    background:#0a1730;border:1px solid var(--line);color:var(--ink);font-size:13px
+  }
+  .links a:hover{border-color:var(--gold);color:var(--gold2)}
+  .tools{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+  .status{display:none;align-items:center;gap:10px;font-size:13.5px;color:var(--muted);margin-top:14px}
+  .status.on{display:flex}
+  .spinner{
+    width:16px;height:16px;border-radius:50%;flex:0 0 16px;
+    border:2px solid rgba(201,162,39,.25);border-top-color:var(--gold);
+    animation:spin .8s linear infinite
+  }
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .foot{text-align:center;color:var(--muted);font-size:11.5px;margin-top:26px;line-height:1.8}
+  .hidden{display:none !important}
+  .stepnum{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;
+    background:rgba(201,162,39,.16);color:var(--gold2);font-size:11.5px;font-weight:700}
+  details summary{cursor:pointer;color:var(--muted);font-size:12.5px;margin-top:10px}
+  .sample-note{border:1px dashed rgba(255,200,97,.5);background:rgba(255,200,97,.07);
+    color:#ffe6b8;border-radius:11px;padding:10px 12px;font-size:12.5px;margin-bottom:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="brand">
+      <div class="logo">P</div>
+      <div>
+        <h1>محلّل المنتج</h1>
+        <p class="sub">تكتب اسم المنتج أو وصفه — يطلعلك أفضل منصة إعلان، مين يشتريه، مين بيبيعه، وقراءة في المنافسين</p>
+      </div>
+    </div>
+    <button class="ghost hidden" id="btnSettings">المفتاح</button>
+  </header>
+
+  <!-- ============ SETUP ============ -->
+  <section id="setup" class="card">
+    <h2>خطوة واحدة قبل ما تبدأ: مفتاح Gemini</h2>
+    <p class="hint">
+      الموقع بيستخدم Gemini عشان يحلّل. المفتاح مجاني، وبيتخزن في المتصفح بتاعك بس — مش بيتبعت لأي حد غير جوجل نفسها.
+    </p>
+
+    <div class="kv"><span class="stepnum">1</span> افتح
+      <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a>
+      وادخل بحساب جوجل.
+    </div>
+    <div class="kv"><span class="stepnum">2</span> دوس <b>Create API key</b> وانسخ المفتاح (بيبدأ بـ <span dir="ltr">AIza</span>).</div>
+    <div class="kv"><span class="stepnum">3</span> الصقه هنا:</div>
+
+    <label for="keyInput">مفتاح API</label>
+    <input id="keyInput" type="password" dir="ltr" placeholder="AIza..." autocomplete="off" spellcheck="false" />
+
+    <button class="primary" id="btnSaveKey">حفظ المفتاح وابدأ</button>
+    <div class="msg" id="setupMsg"></div>
+
+    <details>
+      <summary>المفتاح مش راضي يشتغل؟</summary>
+      <div class="tiny" style="margin-top:8px">
+        • لازم المفتاح يكون من Google AI Studio ومفعّل عليه Gemini API.<br />
+        • لو جوجل رفضته، اعمل مفتاح جديد من نفس الصفحة.<br />
+        • لو المفتاح شغال بس بيقول «تجاوزت الحد»، استنى دقيقة وجرب تاني — الخطة المجانية ليها حد للطلبات في الدقيقة.
+      </div>
+    </details>
+
+    <div class="tiny" style="margin-top:14px">
+      مش عارف شكل النتيجة؟ <a href="#" id="btnSample">شوف مثال توضيحي</a> (بيانات وهمية للشكل بس).
+    </div>
+  </section>
+
+  <!-- ============ APP ============ -->
+  <section id="app" class="hidden">
+
+    <div class="card">
+      <h2>المنتج أو الخدمة</h2>
+      <p class="hint">كل سؤال هنا بيغيّر التوصية. مش محتاج تكتب وصف — بس اختار من الاختيارات.</p>
+
+      <label for="pName">الاسم <span class="opt">(الحاجة الوحيدة اللي بتكتبها)</span></label>
+      <input id="pName" type="text" placeholder="مثال: سوت حريمي صيفي، أو بن محمص، أو خدمة توصيل" />
+
+      <div class="q">
+        <div class="qlabel">ده إيه؟</div>
+        <div class="chips">
+          <button type="button" class="chip" data-key="kind" data-val="منتج">منتج</button>
+          <button type="button" class="chip" data-key="kind" data-val="خدمة">خدمة</button>
+        </div>
+      </div>
+
+      <div class="q">
+        <div class="qlabel">مين اللي بيدفع ومين اللي بيستخدم؟</div>
+        <div class="chips">
+          <button type="button" class="chip" data-key="payer" data-val="نفس الشخص">نفس الشخص</button>
+          <button type="button" class="chip" data-key="payer" data-val="شخصين مختلفين">شخصين مختلفين</button>
+        </div>
+      </div>
+
+      <div class="q">
+        <div class="qlabel">العميل</div>
+        <div class="chips">
+          <button type="button" class="chip" data-key="customer" data-val="أفراد">أفراد</button>
+          <button type="button" class="chip" data-key="customer" data-val="شركات">شركات</button>
+          <button type="button" class="chip" data-key="customer" data-val="الاتنين">الاتنين</button>
+        </div>
+      </div>
+
+      <div class="q">
+        <div class="qlabel">السعر</div>
+        <div class="chips">
+          <button type="button" class="chip" data-key="price" data-val="أقل من ١٠٠ جنيه">أقل من ١٠٠</button>
+          <button type="button" class="chip" data-key="price" data-val="١٠٠–٥٠٠ جنيه">١٠٠–٥٠٠</button>
+          <button type="button" class="chip" data-key="price" data-val="٥٠٠–٢٠٠٠ جنيه">٥٠٠–٢٠٠٠</button>
+          <button type="button" class="chip" data-key="price" data-val="أكثر من ٢٠٠٠ جنيه">أكثر من ٢٠٠٠</button>
+          <button type="button" class="chip" data-key="price" data-val="مجاني">مجاني</button>
+        </div>
+      </div>
+
+      <div class="q">
+        <div class="qlabel">النطاق</div>
+        <div class="chips">
+          <button type="button" class="chip" data-key="reach" data-val="محافظة واحدة">محافظة واحدة</button>
+          <button type="button" class="chip" data-key="reach" data-val="كل مصر">كل مصر</button>
+          <button type="button" class="chip" data-key="reach" data-val="الخليج">الخليج</button>
+          <button type="button" class="chip" data-key="reach" data-val="عالمي">عالمي</button>
+        </div>
+      </div>
+
+      <div class="q" data-branch="منتج">
+        <div class="qlabel">البيع</div>
+        <div class="chips">
+          <button type="button" class="chip" data-key="sellType" data-val="جملة">جملة</button>
+          <button type="button" class="chip" data-key="sellType" data-val="قطاعي">قطاعي</button>
+          <button type="button" class="chip" data-key="sellType" data-val="الاتنين">الاتنين</button>
+        </div>
+      </div>
+
+      <div class="q" data-branch="منتج">
+        <div class="qlabel">عندك صور حقيقية للمنتج؟</div>
+        <div class="chips">
+          <button type="button" class="chip" data-key="photos" data-val="عندي صور حقيقية">عندي</button>
+          <button type="button" class="chip" data-key="photos" data-val="لسه مفيش">لسه مفيش</button>
+        </div>
+      </div>
+
+      <div class="q" data-branch="خدمة">
+        <div class="qlabel">التسعير</div>
+        <div class="chips">
+          <button type="button" class="chip" data-key="pricing" data-val="بالساعة">بالساعة</button>
+          <button type="button" class="chip" data-key="pricing" data-val="بالمشروع">بالمشروع</button>
+          <button type="button" class="chip" data-key="pricing" data-val="شهري">شهري</button>
+          <button type="button" class="chip" data-key="pricing" data-val="عمولة">عمولة</button>
+        </div>
+      </div>
+
+      <div class="q" data-branch="خدمة">
+        <div class="qlabel">مين اللي بيوقّع؟</div>
+        <div class="chips">
+          <button type="button" class="chip" data-key="signer" data-val="صاحب البيزنس">صاحب البيزنس</button>
+          <button type="button" class="chip" data-key="signer" data-val="موظف">موظف</button>
+          <button type="button" class="chip" data-key="signer" data-val="الفرد نفسه">الفرد نفسه</button>
+        </div>
+      </div>
+
+      <label for="pComp">منافس بالاسم <span class="opt">(اختياري)</span></label>
+      <input id="pComp" type="text" placeholder="اسم واحد تعرفه وبيبيع نفس الحاجة" />
+
+            <button class="primary" id="btnRun">حلّل المنتج</button>
+      <div class="status" id="status"><div class="spinner"></div><span id="statusText">بجهّز التحليل…</span></div>
+      <div class="msg" id="runMsg"></div>
+    </div>
+
+    <section id="results"></section>
+  </section>
+
+  <div class="foot">
+    التحليل بيعتمد على قراءة الموديل (Gemini) ومعرفته بالسوق — مش بيانات لحظية.<br />
+    لينكات التحقق بتفتحلك المصادر الحقيقية عشان تتأكد بنفسك قبل ما تصرف على إعلان.
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var LS = {
+    key: "paa_key_v1",
+    model: "paa_model_v1",
+    inputs: "paa_inputs_v1",
+    report: "paa_report_v1"
+  };
+
+  var PREFERRED_MODELS = ["gemini-3.5-flash", "gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-flash-lite-latest", "gemini-flash-latest"];
+
+  var $ = function (id) { return document.getElementById(id); };
+  var setupEl = $("setup"), appEl = $("app"), btnSettings = $("btnSettings");
+
+  // ---------- storage ----------
+  function getKey() { try { return localStorage.getItem(LS.key) || ""; } catch (e) { return ""; } }
+  function setKey(v) { try { localStorage.setItem(LS.key, v); } catch (e) {} }
+  function clearKey() { try { localStorage.removeItem(LS.key); localStorage.removeItem(LS.model); } catch (e) {} }
+  var Q = {
+    kind: "منتج", payer: "نفس الشخص", customer: "أفراد",
+    price: "١٠٠–٥٠٠ جنيه", reach: "كل مصر",
+    sellType: "الاتنين", photos: "لسه مفيش",
+    pricing: "بالمشروع", signer: "صاحب البيزنس"
+  };
+  var QKEY = "paa_q_v1", NAMEKEY = "paa_name_v1";
+
+  function saveQ() {
+    try {
+      localStorage.setItem(QKEY, JSON.stringify(Q));
+      localStorage.setItem(NAMEKEY, $("pName").value || "");
+    } catch (e) {}
+  }
+  function saveInputs() { saveQ(); }
+  function loadQ() {
+    try {
+      var raw = localStorage.getItem(QKEY);
+      if (raw) {
+        var o = JSON.parse(raw);
+        Object.keys(Q).forEach(function (k) { if (o && typeof o[k] === "string" && o[k]) Q[k] = o[k]; });
+      }
+      var nm = localStorage.getItem(NAMEKEY);
+      if (nm) $("pName").value = nm;
+    } catch (e) {}
+    paintChips();
+  }
+  function paintChips() {
+    var chips = document.querySelectorAll(".chip");
+    for (var i = 0; i < chips.length; i++) {
+      var b = chips[i];
+      if (b.getAttribute("data-key") === null) continue;
+      b.classList.toggle("on", Q[b.getAttribute("data-key")] === b.getAttribute("data-val"));
+    }
+    var br = document.querySelectorAll("[data-branch]");
+    for (var j = 0; j < br.length; j++) {
+      br[j].classList.toggle("hidden", br[j].getAttribute("data-branch") !== Q.kind);
+    }
+  }
+
+  // ---------- ui helpers ----------
+  function showMsg(el, kind, html) {
+    el.className = "msg " + kind;
+    el.innerHTML = html;
+  }
+  function hideMsg(el) { el.className = "msg"; el.innerHTML = ""; }
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  function showSetup() {
+    setupEl.classList.remove("hidden");
+    appEl.classList.add("hidden");
+    btnSettings.classList.add("hidden");
+  }
+  function showApp() {
+    setupEl.classList.add("hidden");
+    appEl.classList.remove("hidden");
+    btnSettings.classList.remove("hidden");
+  }
+
+  // ---------- gemini ----------
+  function ApiError(kind, message, status) {
+    this.kind = kind;      // key | quota | model | network | parse | other
+    this.message = message;
+    this.status = status || 0;
+  }
+
+  function extractText(data) {
+    if (!data || !data.candidates || !data.candidates.length) {
+      var block = data && data.promptFeedback && data.promptFeedback.blockReason;
+      if (block) throw new ApiError("other", "جوجل رفضت الطلب (" + block + "). جرّب اسم تاني.", 0);
+      throw new ApiError("other", "جوجل رجّعت رد فاضي. جرّب تاني.", 0);
+    }
+    var cand = data.candidates[0];
+    var parts = (cand.content && cand.content.parts) || [];
+    var txt = "";
+    for (var i = 0; i < parts.length; i++) { if (parts[i].text) txt += parts[i].text; }
+    var fr = String(cand.finishReason || "");
+    if (fr === "MAX_TOKENS") throw new ApiError("truncated", "الرد اتقطع قبل ما يخلص.", 0);
+    if (!txt) throw new ApiError("other", "مفيش نص في رد جوجل. جرّب تاني.", 0);
+    return txt;
+  }
+
+  function apiErrorFrom(status, data) {
+    var raw = "";
+    try { raw = (data && data.error && data.error.message) || ""; } catch (e) {}
+    var lower = raw.toLowerCase();
+    if (status === 400 || status === 403) {
+      if (lower.indexOf("api key") >= 0 || lower.indexOf("api_key") >= 0 || lower.indexOf("permission") >= 0 || status === 403) {
+        return new ApiError("key", "المفتاح مرفوض أو مش مفعّل عليه Gemini. اعمل مفتاح جديد من AI Studio.", status);
+      }
+      return new ApiError("other", "جوجل رفضت الطلب: " + (raw || "طلب غير صالح"), status);
+    }
+    if (status === 429) return new ApiError("quota", "تجاوزت الحد المجاني دلوقتي. استنى دقيقة وجرب تاني.", status);
+    if (status === 404) return new ApiError("model", "الموديل مش متاح على المفتاح ده.", status);
+    if (status >= 500) return new ApiError("other", "سيرفر جوجل واقع دلوقتي. جرّب بعد شوية.", status);
+    return new ApiError("other", "خطأ من جوجل (" + status + ")" + (raw ? ": " + raw : ""), status);
+  }
+
+  async function callModel(model, prompt, key, maxTokens, withJsonMime) {
+    var gen = { temperature: 0.45, maxOutputTokens: maxTokens || 8192 };
+    if (withJsonMime) gen.responseMimeType = "application/json";
+    var body = { contents: [{ role: "user", parts: [{ text: prompt }] }], generationConfig: gen };
+    var res;
+    try {
+      res = await fetch(
+        "https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(model) +
+        ":generateContent?key=" + encodeURIComponent(key),
+        { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }
+      );
+    } catch (e) {
+      throw new ApiError("network", "مش قادر أوصل لجوجل. اتأكد من النت وجرب تاني.", 0);
+    }
+    var data = null;
+    try { data = await res.json(); } catch (e) { data = null; }
+    if (!res.ok) throw apiErrorFrom(res.status, data);
+    return extractText(data);
+  }
+
+  async function listModels(key) {
+    var res = await fetch("https://generativelanguage.googleapis.com/v1beta/models?key=" + encodeURIComponent(key));
+    if (!res.ok) {
+      var d = null; try { d = await res.json(); } catch (e) {}
+      throw apiErrorFrom(res.status, d);
+    }
+    var data = await res.json();
+    var out = [];
+    (data.models || []).forEach(function (m) {
+      var methods = m.supportedGenerationMethods || [];
+      var nm = String(m.name || "");
+      var bad = /tts|image|imagen|embedding|audio|live|veo|video|robotics|computer-use|deep-research/i;
+      if (methods.indexOf("generateContent") >= 0 && nm.indexOf("gemini") >= 0 && !bad.test(nm)) {
+        out.push(nm.replace(/^models\//, ""));
+      }
+    });
+    out.sort(function (a, b) {
+      function score(n) {
+        var v = 0;
+        if (n.indexOf("3.5-flash") >= 0) v -= 60;
+        if (n.indexOf("3.5") >= 0) v -= 50;
+        if (n.indexOf("3.") >= 0) v -= 30;
+        if (n.indexOf("flash") >= 0) v -= 20;
+        if (n.indexOf("latest") >= 0) v -= 5;
+        if (n.indexOf("lite") >= 0) v += 10;
+        if (n.indexOf("pro") >= 0) v += 15;
+        if (n.indexOf("thinking") >= 0) v += 8;
+        return v;
+      }
+      return score(a) - score(b);
+    });
+    return out;
+  }
+
+  var lastTrunc = null;
+
+  async function tryModel(model, prompt, key) {
+    var budgets = [8192, 12288];
+    for (var b = 0; b < budgets.length; b++) {
+      try {
+        var txt = await callModel(model, prompt, key, budgets[b], true);
+        try { localStorage.setItem(LS.model, model); } catch (e) {}
+        return { text: txt, model: model };
+      } catch (e) {
+        if (e.kind === "truncated") { lastTrunc = e; continue; }
+        if (e.kind === "model") return null;
+        if (e.kind === "key" || e.kind === "network" || e.kind === "quota") throw e;
+        if (e.kind === "other" && e.status === 400) {
+          try {
+            var t2 = await callModel(model, prompt, key, budgets[b], false);
+            try { localStorage.setItem(LS.model, model); } catch (e2) {}
+            return { text: t2, model: model };
+          } catch (e3) {
+            if (e3.kind === "key" || e3.kind === "network" || e3.kind === "quota") throw e3;
+            return null;
+          }
+        }
+        return null;
+      }
+    }
+    return null;
+  }
+
+  async function generate(prompt) {
+    var key = getKey();
+    if (!key) throw new ApiError("key", "مفيش مفتاح محفوظ.", 0);
+    lastTrunc = null;
+
+    var saved = null;
+    try { saved = localStorage.getItem(LS.model); } catch (e) {}
+    var queue = [];
+    if (saved) queue.push(saved);
+    PREFERRED_MODELS.forEach(function (m) { if (queue.indexOf(m) < 0) queue.push(m); });
+
+    for (var i = 0; i < queue.length; i++) {
+      var out = await tryModel(queue[i], prompt, key);
+      if (out) return out;
+    }
+
+    var models = await listModels(key);
+    if (!models.length) throw new ApiError("model", "مفيش موديل Gemini متاح على المفتاح ده. اعمل مفتاح جديد.", 0);
+    for (var j = 0; j < Math.min(models.length, 3); j++) {
+      var out2 = await tryModel(models[j], prompt, key);
+      if (out2) return out2;
+    }
+    if (lastTrunc) throw new ApiError("truncated", "الرد اتقطع كل مرة قبل ما يخلص. جرّب تاني، ولو اتكرر قلل عدد الحقول المطلوبة.", 0);
+    throw new ApiError("model", "مش لاقي موديل شغال على المفتاح ده.", 0);
+  }
+
+  // ---------- prompt ----------
+  function buildPrompt(d) {
+    var isService = d.kind === "خدمة";
+    var lines = [];
+    lines.push("أنت محلل تسويق ومنصات إعلان، بتشتغل مع صاحب مشروع صغير في مصر والخليج.");
+    lines.push("مهمتك: تحليل " + (isService ? "خدمة" : "منتج") + " وتحديد أفضل منصة إعلان، ومين يشتريه، ومين بيقدمه/بيبيعه اليوم، وأنماط المنافسين.");
+    lines.push("");
+    lines.push("إجابات صاحب المشروع على أسئلة قصيرة:");
+    lines.push("- الاسم: " + d.name);
+    lines.push("- نوع النشاط: " + d.kind);
+    lines.push("- مين بيدفع ومين بيستخدم: " + d.payer);
+    lines.push("- العميل: " + d.customer);
+    lines.push("- السعر: " + d.price);
+    lines.push("- النطاق الجغرافي: " + d.reach);
+    if (isService) {
+      lines.push("- طريقة التسعير: " + d.pricing);
+      lines.push("- اللي بيوقّع الاتفاق: " + d.signer);
+    } else {
+      lines.push("- نوع البيع: " + d.sellType);
+      lines.push("- صور حقيقية للمنتج: " + d.photos);
+    }
+    lines.push("- منافس يعرفه بالاسم: " + (d.competitor || "مفيش"));
+    lines.push("");
+    if (isService) {
+      lines.push("قواعد الخدمة (الخدمة مش منتج — ده بيغيّر كل حاجة):");
+      lines.push("- المنصات اللي بتبيع الخدمات مختلفة: جوجل (بحث + خرائط) ولينكدإن للشركات، فيسبوك وواتساب للأفراد، والإحالات ومجموعات الأعمال للبيع بالعلاقة. متقترحش منصة منتجات افتراضيًا (إنستجرام شوبينج، أمازون، نون) إلا لو فيه سبب حقيقي ومكتوب.");
+      lines.push("- المنافس في الخدمة بيتقاس بالثقة والدليل: أعمال سابقة، أسماء عملاء، مدة الخبرة، الالتزام بالمواعيد، وضوح النطاق — مش بالسعر ولا بالصور.");
+      lines.push("- التسعير (" + d.pricing + "): اشرح إزاي العميل بيقارن، وإزاي تكسر خوف الالتزام (تجربة، نطاق محدد، مراحل، ضمان تنفيذ).");
+      lines.push("- اللي بيوقّع (" + d.signer + "): اذكر إزاي الإعلان يقلل مخاطرة القرار عند اللي بيوقّع فعلاً.");
+      lines.push("- الفجوة اللي محدش بيملاها في الخدمات غالبًا: ايه اللي داخل وايه اللي مش داخل، مدة التنفيذ، شكل التسليم، وسياسة التعديل.");
+      lines.push("- زاوية الإعلان: وضّح النطاق والمدة والتسليم والسعر بدل ما تنزل السعر.");
+    } else {
+      lines.push("قواعد المنتج:");
+      lines.push("- نوع البيع (" + d.sellType + "): الجملة بتتكلم مع تاجر/موزع وبتقيس هامشه، والقطاعي بيتكلم مع المستهلك وبيقلل خوفه. لو الاتنين، افصل التوصية للاتنين.");
+      lines.push("- الصور (" + d.photos + "): اذكر أثرها على الإعلان والثقة.");
+      lines.push("- الفجوة اللي محدش بيملاها غالبًا: السعر، الوزن، التوصيل، الاستبدال، وصور حقيقية.");
+      lines.push("- زاوية الإعلان: وضّح السعر والكمية والتوصيل والضمان بدل ما تنزل السعر.");
+    }
+    lines.push("");
+    lines.push("اشتغل بالميكانيزم ده بالترتيب:");
+    lines.push("1) المنصات: منصة إعلان أساسية واحدة (مش قايمة)، وليه هي بالذات لهذا " + (isService ? "الخدمة" : "المنتج") + " في النطاق ده، وشكل الإعلان اللي بيشتغل عليها، وميزانية البداية.");
+    lines.push("2) مين يشتري: فرّق بوضوح بين اللي بيدفع واللي بيستخدم فعلاً، واستخدم إجابة السؤال ده كأساس.");
+    lines.push("3) مين بيبيعه/بيقدّمه اليوم: أنواع البايعين أو المقدمين الموجودين وإزاي بيبيعوا.");
+    lines.push("4) أنماط المنافسين: إيه اللي بيتكرر في إعلاناتهم (نفس الوعد، نفس الصور، نفس الأسلوب، نفس التسعير).");
+    lines.push("5) الإعلانات بتقول إيه وبتسيب إيه: إيه اللي بيتقال صريح وإيه اللي محدش بيقوله أصلاً.");
+    lines.push("6) القلق الأساسي للسوق: الخوف الحقيقي قبل الشراء، مش الفايدة.");
+    lines.push("7) الفجوة اللي محدش بيملاها: الحاجة اللي السوق كله سايبها.");
+    lines.push("8) زاوية الإعلان: هوك أول 3 ثواني، نص الإعلان، الاتجاه البصري، والعرض — والقاعدة: تكسب بالوضوح مش بالخصم.");
+    lines.push("9) الخطوة التالية: أول حاجة يعملها فعلياً خلال 48 ساعة.");
+    lines.push("");
+    lines.push("قواعد:");
+    lines.push("- اتكلم عربي مصري بسيط وواضح. مفيش كلام تسويقي فاضي.");
+    lines.push("- كن محدد: أسماء منصات وأساليب حقيقية في السوق المذكور، مش عموميات.");
+    lines.push("- لو حاجة مش متأكد منها، قول إنها تقدير، وحطها في verify.");
+    lines.push("- متخترعش أرقام إعلانات أو إحصائيات محددة.");
+    lines.push("");
+    lines.push("رجّع JSON فقط بهذا الشكل بالظبط (بدون أي نص قبله أو بعده):");
+    lines.push(JSON.stringify({
+      platform: { name: "", why: "", ad_format: "", budget_hint: "", alternatives: ["", ""] },
+      audience: { buyer: "", consumer: "", why: "", where_they_are: "" },
+      sellers: [{ type: "", examples: "", how_they_sell: "" }],
+      competitor_patterns: ["", "", ""],
+      claims_vs_omits: { claims: ["", ""], omits: ["", ""] },
+      core_anxiety: "",
+      unfilled_gap: "",
+      ad_angle: { hook: "", body: "", visual: "", offer: "" },
+      next_step: "",
+      verify: ["", ""],
+      confidence: "منخفض|متوسط|عالي"
+    }, null, 0));
+    lines.push("");
+    lines.push("املأ كل الحقول بمحتوى حقيقي خاص بالحالة، ومتسيبش حقل فاضي.");
+    return lines.join("\n");
+  }
+
+  function parseReport(text) {
+    var t = String(text || "").trim();
+    t = t.replace(/^```(?:json)?/i, "").replace(/```$/i, "").trim();
+    var first = t.indexOf("{"), last = t.lastIndexOf("}");
+    if (first > 0 || last < t.length - 1) { if (first >= 0 && last > first) t = t.slice(first, last + 1); }
+    var obj;
+    try { obj = JSON.parse(t); } catch (e) { throw new ApiError("parse", "رد الموديل مش JSON صالح. جرّب تاني.", 0); }
+    return normalize(obj);
+  }
+
+  function arr(v) {
+    if (!v) return [];
+    if (Array.isArray(v)) return v.filter(function (x) { return x != null && String(x).trim() !== ""; });
+    return [v];
+  }
+  function str(v) {
+    if (v == null) return "";
+    if (typeof v === "string") return v;
+    if (Array.isArray(v)) return v.map(str).join("\n");
+    if (typeof v === "object") {
+      return Object.keys(v).map(function (k) { return k + ": " + str(v[k]); }).join("\n");
+    }
+    return String(v);
+  }
+  function normalize(o) {
+    o = o || {};
+    var p = o.platform || {}, a = o.audience || {}, cv = o.claims_vs_omits || {}, ang = o.ad_angle || {};
+    return {
+      platform: {
+        name: str(p.name), why: str(p.why), ad_format: str(p.ad_format),
+        budget_hint: str(p.budget_hint), alternatives: arr(p.alternatives).map(str)
+      },
+      audience: { buyer: str(a.buyer), consumer: str(a.consumer), why: str(a.why), where_they_are: str(a.where_they_are) },
+      sellers: arr(o.sellers).map(function (s) {
+        if (typeof s === "string") return { type: s, examples: "", how_they_sell: "" };
+        return { type: str(s.type || s.name), examples: str(s.examples), how_they_sell: str(s.how_they_sell || s.how) };
+      }),
+      competitor_patterns: arr(o.competitor_patterns).map(str),
+      claims_vs_omits: { claims: arr(cv.claims).map(str), omits: arr(cv.omits).map(str) },
+      core_anxiety: str(o.core_anxiety),
+      unfilled_gap: str(o.unfilled_gap),
+      ad_angle: { hook: str(ang.hook), body: str(ang.body), visual: str(ang.visual), offer: str(ang.offer) },
+      next_step: str(o.next_step),
+      verify: arr(o.verify).map(str),
+      confidence: str(o.confidence)
+    };
+  }
+
+  // ---------- deep links ----------
+  function links(d) {
+    var name = (d.product || d.name || "").trim();
+    var q = name + (d.cat ? " " + d.cat.trim() : "");
+    var kw = encodeURIComponent(q.trim());
+    var tag = encodeURIComponent(name.replace(/\s+/g, ""));
+    return [
+      { label: "مكتبة إعلانات ميتا", url: "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=EG&q=" + kw + "&search_type=keyword_unordered&media_type=all" },
+      { label: "TikTok Top Ads", url: "https://ads.tiktok.com/business/creativecenter/inspiration/topads/pc/en?period=30&region=EG" },
+      { label: "إنستجرام — هاشتاج", url: "https://www.instagram.com/explore/tags/" + tag + "/" },
+      { label: "جوجل — مين بيبيعه", url: "https://www.google.com/search?q=" + encodeURIComponent(q + " سعر مصر") },
+      { label: "أمازون مصر", url: "https://www.amazon.eg/s?k=" + kw },
+      { label: "نون مصر", url: "https://www.noon.com/egypt-ar/search/?q=" + kw },
+      { label: "فيسبوك — بحث المنشورات", url: "https://www.facebook.com/search/posts/?q=" + kw }
+    ];
+  }
+
+  // ---------- render ----------
+  function sec(title, inner) {
+    return '<div class="sec-block"><h3>' + title + "</h3>" + (inner || "") + "</div>";
+  }
+  function body(t) { return '<div class="body">' + esc(t) + "</div>"; }
+  function ul(items) {
+    if (!items || !items.length) return "";
+    return '<ul class="clean">' + items.map(function (i) { return "<li>" + esc(i) + "</li>"; }).join("") + "</ul>";
+  }
+
+  function render(report, meta) {
+    var r = report;
+    var modelBadge = '<span class="badge model">قراءة الموديل</span>';
+    var html = "";
+
+    html += '<div class="card">';
+    html += '<h2 style="margin-bottom:2px">التقرير: ' + esc(meta.product) + "</h2>";
+    html += '<p class="hint" style="margin-bottom:0">' + (meta.kind ? esc(meta.kind) + " · " : "") +
+      (meta.reach ? "النطاق: " + esc(meta.reach) + " · " : "") +
+      (meta.model ? 'الموديل: <span dir="ltr">' + esc(meta.model) + "</span> · " : "") +
+      (r.confidence ? "ثقة القراءة: " + esc(r.confidence) : "") + "</p>";
+    if (meta.sample) {
+      html += '<div class="sample-note" style="margin-top:12px">ده مثال توضيحي — البيانات وهمية، الغرض منه إنك تشوف شكل التقرير بس. اضغط «تحليل» على منتجك عشان يبقى حقيقي.</div>';
+    }
+
+    if (r.platform.name) {
+      html += sec("أفضل منصة إعلان " + modelBadge,
+        '<div class="body"><b>' + esc(r.platform.name) + "</b>\n" + esc(r.platform.why) + "</div>" +
+        (r.platform.ad_format ? '<div class="kv tiny" style="margin-top:8px">شكل الإعلان: ' + esc(r.platform.ad_format) + "</div>" : "") +
+        (r.platform.budget_hint ? '<div class="kv tiny">الميزانية المقترحة للبداية: ' + esc(r.platform.budget_hint) + "</div>" : "") +
+        (r.platform.alternatives.length ? '<div class="kv tiny">بدائل: ' + esc(r.platform.alternatives.join(" · ")) + "</div>" : ""));
+    }
+    if (r.audience.buyer || r.audience.consumer) {
+      var a = r.audience;
+      html += sec("مين يشتري ومين بيستهلك " + modelBadge,
+        '<div class="kv"><b>اللي بيدفع:</b> ' + esc(a.buyer || "—") + "</div>" +
+        '<div class="kv"><b>اللي بيستخدم فعلاً:</b> ' + esc(a.consumer || "—") + "</div>" +
+        (a.why ? '<div class="kv">' + esc(a.why) + "</div>" : "") +
+        (a.where_they_are ? '<div class="kv tiny">هتلاقيهم فين: ' + esc(a.where_they_are) + "</div>" : ""));
+    }
+    if (r.sellers.length) {
+      var s = '<ul class="clean">' + r.sellers.map(function (x) {
+        return "<li><b>" + esc(x.type || "—") + "</b>" +
+          (x.examples ? ": " + esc(x.examples) : "") +
+          (x.how_they_sell ? '<div class="tiny">' + esc(x.how_they_sell) + "</div>" : "") + "</li>";
+      }).join("") + "</ul>";
+      html += sec("مين بيبيع المنتج ده اليوم " + modelBadge, s);
+    }
+    if (r.competitor_patterns.length) {
+      html += sec("أنماط المنافسين " + modelBadge, ul(r.competitor_patterns));
+    }
+    if (r.claims_vs_omits.claims.length || r.claims_vs_omits.omits.length) {
+      html += sec("الإعلانات بتقول إيه وبتسيب إيه " + modelBadge,
+        '<div class="kv"><b>بيقولوا:</b></div>' + ul(r.claims_vs_omits.claims) +
+        '<div class="kv" style="margin-top:8px"><b>وبيسيبوا:</b></div>' + ul(r.claims_vs_omits.omits));
+    }
+    if (r.core_anxiety) html += sec("القلق الأساسي للسوق " + modelBadge, body(r.core_anxiety));
+    if (r.unfilled_gap) html += sec("الفجوة اللي محدش بيملاها " + modelBadge, body(r.unfilled_gap));
+    if (r.ad_angle.hook || r.ad_angle.body || r.ad_angle.visual || r.ad_angle.offer) {
+      var g = r.ad_angle;
+      html += sec("زاوية الإعلان المقترحة " + modelBadge,
+        (g.hook ? '<div class="kv"><b>الهوك (أول 3 ثواني):</b><div class="body">' + esc(g.hook) + "</div></div>" : "") +
+        (g.body ? '<div class="kv"><b>نص الإعلان:</b><div class="body">' + esc(g.body) + "</div></div>" : "") +
+        (g.visual ? '<div class="kv"><b>الاتجاه البصري:</b><div class="body">' + esc(g.visual) + "</div></div>" : "") +
+        (g.offer ? '<div class="kv"><b>العرض (وضوح مش خصم):</b><div class="body">' + esc(g.offer) + "</div></div>" : ""));
+    }
+    if (r.next_step) html += sec("الخطوة التالية " + modelBadge, body(r.next_step));
+    if (r.verify.length) html += sec("اتأكد من ده بنفسك " + modelBadge, ul(r.verify));
+
+    // live data block
+    var lk = links(meta);
+    var linkHtml = '<div class="links">' + lk.map(function (l) {
+      return '<a href="' + esc(l.url) + '" target="_blank" rel="noopener">' + esc(l.label) + "</a>";
+    }).join("") + "</div>";
+    html += sec("بيانات حقيقية — افتحها بنفسك " + '<span class="badge live">مش من الموديل</span>',
+      '<div class="tiny">دول لينكات بحث مباشرة على المنصات نفسها. اللي فوق قراءة الموديل؛ اللي هنا بتشوفه بعينك وتقارن.</div>' + linkHtml);
+
+    html += '<div class="tools">' +
+      '<button class="sec" id="btnCopy">انسخ التقرير</button>' +
+      '<button class="sec" id="btnDownload">نزّل التقرير (txt)</button>' +
+      '<button class="sec" id="btnAgain">تحليل منتج تاني</button>' +
+      "</div>";
+    html += '<div class="msg" id="copyMsg"></div>';
+    html += "</div>";
+
+    $("results").innerHTML = html;
+
+    $("btnCopy").addEventListener("click", function () {
+      var text = textReport(report, meta);
+      var done = function () { showMsg($("copyMsg"), "ok", "اتنسخ. الصقه في واتساب أو نوتس."); };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text, done); });
+      } else { fallbackCopy(text, done); }
+    });
+    $("btnDownload").addEventListener("click", function () {
+      var text = textReport(report, meta);
+      var blob = new Blob(["\ufeff" + text], { type: "text/plain;charset=utf-8" });
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "تحليل-" + (meta.product || "منتج").replace(/[\\/:*?\"<>|]/g, "-").slice(0, 40) + ".txt";
+      document.body.appendChild(a); a.click();
+      setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+    });
+    $("btnAgain").addEventListener("click", function () {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      $("pName").focus();
+    });
+
+    try { localStorage.setItem(LS.report, JSON.stringify({ report: report, meta: meta })); } catch (e) {}
+  }
+
+  function fallbackCopy(text, cb) {
+    var ta = document.createElement("textarea");
+    ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); cb(); } catch (e) {}
+    ta.remove();
+  }
+
+  function textReport(r, meta) {
+    var L = [];
+    L.push("تحليل منتج: " + meta.product);
+    L.push((meta.kind ? meta.kind : "") + (meta.reach ? " · النطاق: " + meta.reach : "") + (meta.price ? " · السعر: " + meta.price : ""));
+    L.push("====================================");
+    L.push("");
+    if (r.platform.name) {
+      L.push("أفضل منصة إعلان: " + r.platform.name);
+      if (r.platform.why) L.push(r.platform.why);
+      if (r.platform.ad_format) L.push("شكل الإعلان: " + r.platform.ad_format);
+      if (r.platform.budget_hint) L.push("ميزانية البداية: " + r.platform.budget_hint);
+      if (r.platform.alternatives.length) L.push("بدائل: " + r.platform.alternatives.join(" · "));
+      L.push("");
+    }
+    if (r.audience.buyer || r.audience.consumer) {
+      L.push("مين يشتري: " + (r.audience.buyer || "—"));
+      L.push("مين بيستهلك: " + (r.audience.consumer || "—"));
+      if (r.audience.why) L.push(r.audience.why);
+      if (r.audience.where_they_are) L.push("هتلاقيهم فين: " + r.audience.where_they_are);
+      L.push("");
+    }
+    if (r.sellers.length) {
+      L.push("مين بيبيع اليوم:");
+      r.sellers.forEach(function (s) {
+        L.push("- " + (s.type || "") + (s.examples ? " (" + s.examples + ")" : "") + (s.how_they_sell ? " — " + s.how_they_sell : ""));
+      });
+      L.push("");
+    }
+    if (r.competitor_patterns.length) {
+      L.push("أنماط المنافسين:");
+      r.competitor_patterns.forEach(function (x) { L.push("- " + x); });
+      L.push("");
+    }
+    if (r.claims_vs_omits.claims.length || r.claims_vs_omits.omits.length) {
+      L.push("الإعلانات بتقول:");
+      r.claims_vs_omits.claims.forEach(function (x) { L.push("- " + x); });
+      L.push("وبتسيب:");
+      r.claims_vs_omits.omits.forEach(function (x) { L.push("- " + x); });
+      L.push("");
+    }
+    if (r.core_anxiety) { L.push("القلق الأساسي للسوق:"); L.push(r.core_anxiety); L.push(""); }
+    if (r.unfilled_gap) { L.push("الفجوة اللي محدش بيملاها:"); L.push(r.unfilled_gap); L.push(""); }
+    if (r.ad_angle.hook || r.ad_angle.body || r.ad_angle.visual || r.ad_angle.offer) {
+      L.push("زاوية الإعلان المقترحة:");
+      if (r.ad_angle.hook) L.push("الهوك: " + r.ad_angle.hook);
+      if (r.ad_angle.body) L.push("النص: " + r.ad_angle.body);
+      if (r.ad_angle.visual) L.push("البصري: " + r.ad_angle.visual);
+      if (r.ad_angle.offer) L.push("العرض: " + r.ad_angle.offer);
+      L.push("");
+    }
+    if (r.next_step) { L.push("الخطوة التالية:"); L.push(r.next_step); L.push(""); }
+    if (r.verify.length) {
+      L.push("اتأكد من ده بنفسك:");
+      r.verify.forEach(function (x) { L.push("- " + x); });
+      L.push("");
+    }
+    L.push("------------------------------------");
+    L.push("الجزء اللي فوق قراءة موديل (Gemini)، مش بيانات لحظية." + (r.confidence ? " ثقة القراءة: " + r.confidence + "." : ""));
+    L.push("لينكات التحقق:");
+    links(meta).forEach(function (l) { L.push("- " + l.label + ": " + l.url); });
+    return L.join("\n");
+  }
+
+  // ---------- sample ----------
+  function sampleData(d) {
+    return normalize({
+      platform: {
+        name: "فيسبوك وإنستجرام (إعلان ممول داخل مصر)",
+        why: "المنتج بيتباع بالإحساس والتجربة، والجمهور المصري بيدور عليه على فيسبوك. الاستهداف بالاهتمامات والمحافظات بيرخص تمن الوصول، والرسايل والواتساب بيقفلوا البيعة من غير سلة شراء.",
+        ad_format: "فيديو 15-20 ثانية عمودي: المنتج في الإيد + تفاصيل قريبة + السعر والتوصيل على الشاشة في آخر 3 ثواني",
+        budget_hint: "150-250 جنيه في اليوم لمدة 5 أيام على إعلانين مختلفين، وبعدها وسّع اللي جاب رسايل أرخص",
+        alternatives: ["تيك توك لو الجمهور أصغر من 30 سنة", "جوجل شوبينج لو الناس بتدور باسم المنتج بالظبط"]
+      },
+      audience: {
+        buyer: "ستات 25-45 في القاهرة والجيزة والإسكندرية، بتشتري لنفسها أو لبيتها",
+        consumer: "نفس الشخص في أغلب الحالات، وأحياناً بنتها أو جوزها",
+        why: "القرار بياخد دقايق مش أيام، ومحتاجة تشوف المنتج ملبوس أو مستخدم قبل ما تدفع.",
+        where_they_are: "جروبات الفيسبوك النسائية، ريلز إنستجرام، ومجموعات الواتساب العائلية"
+      },
+      sellers: [
+        { type: "صفحات فيسبوك صغيرة", examples: "صفحات بدون علامة تجارية، أوردرات بالرسايل", how_they_sell: "صور من النت، سعر في الكومنت، دفع عند الاستلام" },
+        { type: "متاجر إلكترونية", examples: "متاجر شوبيفاي ومتاجر على إنستجرام", how_they_sell: "سلة شراء ودفع أونلاين أو عند الاستلام" },
+        { type: "ماركت بليس ومحلات", examples: "أمازون مصر، نون، محلات في الأسواق الشعبية", how_they_sell: "منافسة بالسعر والتقييمات" }
+      ],
+      competitor_patterns: [
+        "كلهم بينزلوا بخصم أول أسبوع، وبعدها السعر بيرجع",
+        "صور مفبركة أو مولّدة بالذكاء الاصطناعي، ونادراً صورة حقيقية للمنتج في الإيد",
+        "مفيش وزن ولا مقاس مكتوب بوضوح، والعميل بيسأل في الكومنتات"
+      ],
+      claims_vs_omits: {
+        claims: ["جودة عالية", "سعر لقطة", "توصيل لكل المحافظات"],
+        omits: ["مدة التوصيل الفعلية", "سياسة الاستبدال لو المقاس مش مظبوط", "وزن/خامة المنتج", "صور حقيقية للمنتج"]
+      },
+      core_anxiety: "«هيوصلني شكله زي الصورة؟ ولا هلبس حاجة تانية وأتبهدل قدام الناس؟» — الخوف مش من السعر، الخوف من إنه يطلع تقليد.",
+      unfilled_gap: "محدش بيعرض المنتج على شخص حقيقي بمقاسات مختلفة، ولا بيكتب سياسة استبدال واضحة. اللي يعمل الاتنين دول بيكسب ثقة قبل ما ينزل سعر.",
+      ad_angle: {
+        hook: "«بص على الفرق بين اللي في الصورة واللي بيوصلك فعلاً» — وتفتح بصورة حقيقية للمنتج في الإيد.",
+        body: "3 مقاسات على 3 أشخاص حقيقيين، والسعر والتوصيل على الشاشة، وسياسة الاستبدال في أول 14 يوم مكتوبة بالنص.",
+        visual: "تصوير موبايل، إضاءة طبيعية، بدون فلتر، لقطة قريبة على الخامة.",
+        offer: "متكسبش بالخصم: اكسب بالوضوح — السعر ثابت، والتوصيل والاستبدال معروفين مقدماً."
+      },
+      next_step: "صوّر 3 فيديوهات موبايل (15 ثانية) للمنتج في الإيد بمقاسات مختلفة، وشغّل 150 جنيه في اليوم على اتنين منهم لمدة 5 أيام، وقيس تمن الرسالة.",
+      verify: [
+        "افتح مكتبة إعلانات ميتا واكتب اسم المنتج، وعدّ الإعلانات الشغالة فعلاً الأسبوع ده",
+        "شوف 10 إعلانات منافسة وسجّل: مين كتب السعر صريح؟ مين كتب مدة التوصيل؟",
+        "دور على أمازون ونون على نفس المنتج وقارن السعر والتقييمات"
+      ],
+      confidence: "متوسط"
+    });
+  }
+
+  // ---------- run ----------
+  var running = false;
+  async function runAnalysis() {
+    if (running) return;
+    var d = {
+      name: $("pName").value.trim(),
+      kind: Q.kind, payer: Q.payer, customer: Q.customer,
+      price: Q.price, reach: Q.reach,
+      competitor: ($("pComp").value || "").trim()
+    };
+    if (Q.kind === "خدمة") { d.pricing = Q.pricing; d.signer = Q.signer; }
+    else { d.sellType = Q.sellType; d.photos = Q.photos; }
+    var runMsg = $("runMsg");
+    hideMsg(runMsg);
+    if (!d.name) {
+      showMsg(runMsg, "err", "اكتب الاسم الأول.");
+      $("pName").focus();
+      return;
+    }
+    if (!getKey()) { showSetup(); return; }
+
+    saveInputs();
+    running = true;
+    var btn = $("btnRun");
+    btn.disabled = true;
+    var statusEl = $("status"), statusText = $("statusText");
+    statusEl.classList.add("on");
+    statusText.textContent = "بفكر في المنتج والسوق…";
+    $("results").innerHTML = "";
+
+    var t1 = setTimeout(function () { statusText.textContent = "بكتب التحليل…"; }, 6000);
+    var t2 = setTimeout(function () { statusText.textContent = "لسه شغال — التحليل بياخد من 10 لـ 30 ثانية…"; }, 20000);
+
+    try {
+      var out = await generate(buildPrompt(d));
+      var report = parseReport(out.text);
+      render(report, { product: d.name, kind: d.kind, reach: d.reach, price: d.price, model: out.model });
+    } catch (e) {
+      var kind = (e && e.kind) || "other";
+      var m = (e && e.message) || "حصل خطأ. جرّب تاني.";
+      if (kind === "key") {
+        showMsg(runMsg, "err", esc(m) + ' <a href="#" id="lnkChangeKey">غيّر المفتاح</a>');
+        var lk = $("lnkChangeKey");
+        if (lk) lk.addEventListener("click", function (ev) { ev.preventDefault(); clearKey(); showSetup(); });
+      } else if (kind === "quota") {
+        showMsg(runMsg, "warn", esc(m));
+      } else {
+        showMsg(runMsg, "err", esc(m) + " <a href=\"#\" id=\"lnkRetry\">جرّب تاني</a>");
+        var lr = $("lnkRetry");
+        if (lr) lr.addEventListener("click", function (ev) { ev.preventDefault(); runAnalysis(); });
+      }
+    } finally {
+      clearTimeout(t1); clearTimeout(t2);
+      statusEl.classList.remove("on");
+      btn.disabled = false;
+      running = false;
+    }
+  }
+
+  // ---------- setup actions ----------
+  $("btnSaveKey").addEventListener("click", async function () {
+    var v = $("keyInput").value.trim().replace(/\s+/g, "");
+    var m = $("setupMsg");
+    if (!v) { showMsg(m, "err", "الصق المفتاح الأول."); return; }
+    if (v.length < 20) { showMsg(m, "err", "ده شكله مش مفتاح كامل. انسخه كله من AI Studio."); return; }
+
+    showMsg(m, "ok", "بتأكد من المفتاح…");
+    var btn = $("btnSaveKey"); btn.disabled = true;
+    try {
+      var models = await listModels(v);
+      if (!models.length) throw new ApiError("key", "المفتاح شغال بس مفيهوش موديلات Gemini.", 0);
+      setKey(v);
+      try { localStorage.setItem(LS.model, models[0]); } catch (e) {}
+      $("keyInput").value = "";
+      hideMsg(m);
+      showApp();
+      loadQ();
+      restoreLast();
+      $("pName").focus();
+    } catch (e) {
+      if (e && e.kind === "key") showMsg(m, "err", esc(e.message) + ' — <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">اعمل مفتاح جديد</a>');
+      else if (e && e.kind === "network") showMsg(m, "err", esc(e.message));
+      else showMsg(m, "err", esc((e && e.message) || "المفتاح مش راضي يشتغل. جرّب مفتاح تاني."));
+    } finally { btn.disabled = false; }
+  });
+
+  $("btnSettings").addEventListener("click", function () {
+    showSetup();
+    $("setupMsg").className = "msg";
+    $("setupMsg").innerHTML = '<div class="tiny">المفتاح محفوظ. لو عايز تغيّره، الصق الجديد هنا.</div>';
+  });
+
+  $("btnSample").addEventListener("click", function (ev) {
+    ev.preventDefault();
+    showApp();
+    loadQ();
+    var name = $("pName").value.trim() || "منتج تجريبي";
+    render(sampleData(), { product: name, kind: Q.kind, reach: Q.reach, model: "", sample: true });
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+
+  $("btnRun").addEventListener("click", runAnalysis);
+  $("pName").addEventListener("blur", saveInputs);
+  $("pComp").addEventListener("blur", saveQ);
+  document.addEventListener("click", function (ev) {
+    var t = ev.target;
+    var b = (t && t.closest) ? t.closest(".chip") : null;
+    if (!b) return;
+    var k = b.getAttribute("data-key");
+    if (!k) return;
+    ev.preventDefault();
+    Q[k] = b.getAttribute("data-val");
+    saveQ();
+    paintChips();
+  });
+  $("pName").addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); runAnalysis(); } });
+
+  function restoreLast() {
+    var raw = null;
+    try { raw = localStorage.getItem(LS.report); } catch (e) {}
+    if (!raw) return;
+    try {
+      var d = JSON.parse(raw);
+      if (d && d.report && d.meta) render(d.report, d.meta);
+    } catch (e) {}
+  }
+
+  // ---------- boot ----------
+  if (getKey()) {
+    showApp();
+    loadQ();
+    restoreLast();
+  } else {
+    showSetup();
+  }
+})();
+</script>
+</body>
+</html>
